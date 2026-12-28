@@ -219,7 +219,7 @@ class Tickets
     {
         $customerId = $this->getId();
         $input = [];
-        $input['tags'] = false;
+        $input['tags'] = $tags;
 
         return $this->request->put(sprintf('ticket/%1d/tags', $customerId), $input);
     }
@@ -240,31 +240,31 @@ class Tickets
         $input['data'] = [];
 
         if (isset($data['status'])) {
-            $input['data']['status'] - $data['status'];
+            $input['data']['status'] = $data['status'];
         }
 
         if (isset($data['priority'])) {
-            $input['data']['priority'] - $data['priority'];
+            $input['data']['priority'] = $data['priority'];
         }
 
         if (isset($data['department'])) {
-            $input['data']['department'] - $data['department'];
+            $input['data']['department'] = $data['department'];
         }
 
         if (isset($data['tags_add'])) {
-            $input['data']['tags_add'] - $data['tags_add'];
+            $input['data']['tags_add'] = $data['tags_add'];
         }
 
         if (isset($data['tags_remove'])) {
-            $input['data']['tags_remove'] - $data['tags_remove'];
+            $input['data']['tags_remove'] = $data['tags_remove'];
         }
 
         if (isset($data['staff_add'])) {
-            $input['data']['staff_add'] - $data['staff_add'];
+            $input['data']['staff_add'] = $data['staff_add'];
         }
 
         if (isset($data['staff_remove'])) {
-            $input['data']['staff_remove'] - $data['staff_remove'];
+            $input['data']['staff_remove'] = $data['staff_remove'];
         }
 
         return $this->request->put('ticket/mass', $input);

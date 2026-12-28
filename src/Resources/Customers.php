@@ -244,14 +244,13 @@ class Customers
     {
         $customerId = $this->getId();
         $input = [];
-        $input['tags'] = false;
+        $input['tags'] = $tags;
 
         return $this->request->put(sprintf('customer/%1d/tags', $customerId), $input);
     }
 
     /**
      * Scopes: role_operator, role_owner, role_admin
-     * @TODO: TBD
      *
      * @param string $action
      * @param array  $ids
@@ -262,6 +261,9 @@ class Customers
     public function mass($action, $ids, $data = [])
     {
         $input = [];
+        $input['action'] = $action;
+        $input['ids'] = $ids;
+        $input['data'] = $data;
 
         return $this->request->put('customer/mass', $input);
     }
