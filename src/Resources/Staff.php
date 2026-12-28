@@ -189,7 +189,7 @@ class Staff
     {
         $staffId = $this->getId();
         $input = [];
-        $input['tags'] = false;
+        $input['tags'] = $tags;
 
         return $this->request->put(sprintf('staff/%1d/tags', $staffId), $input);
     }
@@ -210,19 +210,19 @@ class Staff
         $input['data'] = [];
 
         if (isset($data['tags_add'])) {
-            $input['data']['tags_add'] - $data['tags_add'];
+            $input['data']['tags_add'] = $data['tags_add'];
         }
 
         if (isset($data['tags_remove'])) {
-            $input['data']['tags_remove'] - $data['tags_remove'];
+            $input['data']['tags_remove'] = $data['tags_remove'];
         }
 
         if (isset($data['departments_add'])) {
-            $input['data']['departments_add'] - $data['departments_add'];
+            $input['data']['departments_add'] = $data['departments_add'];
         }
 
         if (isset($data['departments_remove'])) {
-            $input['data']['departments_remove'] - $data['departments_remove'];
+            $input['data']['departments_remove'] = $data['departments_remove'];
         }
 
         return $this->request->put('staff/mass', $input);
